@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>siYuanJun 工作台 · 所有站点入口</title>
+<meta name="description" content="siYuanJun 的工作台入口：AI 解决方案库、视频提示词工坊、软件研发工厂与全部工程站点，一处到达。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23141412'/%3E%3Cpath d='M9 21 L16 9 L23 21 L16 17 Z' fill='%23e86a3c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#101010; --panel:#1b1b19; --panel2:#22221f; --ink:#f2efe9; --muted:#a8a29a;
+  --line:#33322d; --accent:#e86a3c; --accent2:#f0b35e; --teal:#4fb8a5; --blue:#6ea8e0;
+  --radius:16px; --shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
+
+/* ---------- 3D 舞台 ---------- */
+.stage{position:relative;min-height:100svh;padding:28px clamp(16px,4vw,56px) 40px;perspective:1400px;overflow:hidden}
+.floor{position:absolute;left:-30%;right:-30%;bottom:-38%;height:75%;pointer-events:none;
+  background:
+    linear-gradient(transparent 0 95%,rgba(232,106,60,.16) 95% 100%),
+    linear-gradient(90deg,transparent 0 95%,rgba(232,106,60,.16) 95% 100%);
+  background-size:72px 72px;transform:rotateX(68deg);transform-origin:top;
+  mask-image:linear-gradient(to bottom,transparent,black 30%,black 78%,transparent)}
+.glow{position:absolute;width:64vw;height:64vw;max-width:900px;max-height:900px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,106,60,.17),rgba(232,106,60,0) 62%);top:-26vw;right:-16vw}
+.glow.b{background:radial-gradient(circle,rgba(79,184,165,.13),rgba(79,184,165,0) 62%);top:auto;right:auto;bottom:-30vw;left:-18vw}
+
+.topbar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo svg{display:block}
+.topbar nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.topbar nav a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:rgba(27,27,25,.72);transition:.2s}
+.topbar nav a:hover{color:var(--ink);border-color:var(--accent);transform:translateY(-1px)}
+
+.hero{position:relative;z-index:4;text-align:center;padding:clamp(36px,7vh,72px) 0 8px}
+.hero .kicker{color:var(--accent2);font-size:13px;letter-spacing:.34em;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6.4vw,76px);line-height:1.12;font-weight:800;margin:14px 0 12px}
+.hero h1 .hl{color:var(--accent)}
+.hero p{color:var(--muted);max-width:680px;margin:0 auto;font-size:clamp(15px,1.6vw,18px)}
+.hero .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hero .stats span{border:1px solid var(--line);background:rgba(27,27,25,.72);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.hero .stats b{color:var(--ink);font-size:15px}
+
+/* 展位墙：3D 倾斜跟随鼠标 */
+.wall{position:relative;z-index:3;max-width:1240px;margin:34px auto 0;transform-style:preserve-3d;transition:transform .35s ease-out}
+.zone{margin-bottom:30px}
+.zone>h2{display:flex;align-items:center;gap:12px;font-size:15px;letter-spacing:.22em;color:var(--muted);margin-bottom:14px;text-transform:uppercase}
+.zone>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.zone>h2 .dot{width:9px;height:9px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px rgba(232,106,60,.8)}
+.zone[data-cat="工程可视化"] .dot{background:var(--teal);box-shadow:0 0 12px rgba(79,184,165,.8)}
+.zone[data-cat="小应用"] .dot{background:var(--blue);box-shadow:0 0 12px rgba(110,168,224,.8)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:16px}
+.card{position:relative;display:block;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px 20px 16px;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 42%);pointer-events:none}
+.card:hover{transform:translateY(-6px) translateZ(34px);border-color:rgba(232,106,60,.65);box-shadow:var(--shadow)}
+.card .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(232,106,60,.14);color:var(--accent2);margin-bottom:14px;transform:translateZ(26px)}
+.zone[data-cat="工程可视化"] .icon{background:rgba(79,184,165,.13);color:var(--teal)}
+.zone[data-cat="小应用"] .icon{background:rgba(110,168,224,.13);color:var(--blue)}
+.card h3{font-size:19px;line-height:1.35;transform:translateZ(20px)}
+.card .en{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.card p{color:var(--muted);font-size:14px;margin:10px 0 14px;min-height:44px}
+.card .foot{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.card .tag{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.card .go{margin-left:auto;color:var(--accent2);font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.card .go svg{transition:transform .2s}
+.card:hover .go svg{transform:translateX(3px)}
+.card.featured{grid-column:span 2}
+@media(max-width:640px){.card.featured{grid-column:span 1}.card p{min-height:0}}
+
+/* ---------- 平面兜底列表 ---------- */
+.flat{position:relative;z-index:4;max-width:1240px;margin:8px auto 0;padding:0 clamp(16px,4vw,56px) 56px}
+.flat h2{font-size:22px;margin-bottom:6px}
+.flat .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.search input{flex:1;background:none;border:0;color:var(--ink);font-size:15px;padding:13px 0;outline:none;font-family:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:left;padding:13px 16px;font-size:14.5px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(232,106,60,.06)}
+td .nm{font-weight:700}
+td .ds{color:var(--muted);font-size:13.5px}
+td a.url{color:var(--accent2);word-break:break-all}
+td a.repo{color:var(--muted);font-size:13px}
+td a.repo:hover{color:var(--ink)}
+.empty{display:none;text-align:center;color:var(--muted);padding:34px 0}
+@media(max-width:760px){th:nth-child(3),td:nth-child(3){display:none}}
+
+footer{border-top:1px solid var(--line);padding:26px clamp(16px,4vw,56px) 40px;color:var(--muted);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+footer a{color:var(--accent2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.wall{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="glow"></div><div class="glow b"></div><div class="floor"></div>
+  <header class="topbar">
+    <a class="logo" href="./" aria-label="siYuanJun 工作台首页">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#1b1b19" stroke="#33322d"/><path d="M9 21 L16 9 L23 21 L16 17 Z" fill="#e86a3c"/></svg>
+      siYuanJun 工作台
+    </a>
+    <nav>
+      <a href="https://siyuanlab.vercel.app">解决方案库</a>
+      <a href="#all">全部站点</a>
+      <a href="https://github.com/siYuanJun">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">Workbench Entrance</div>
+    <h1>所有站点，<span class="hl">一个入口</span></h1>
+    <p>全栈 AI 工程师 / AI 应用架构 / FDE。做 AI 视频、Agent 工程和能直接落地的解决方案——这里索引我全部在线站点，点展位直接进。</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <main class="wall" id="wall" aria-label="站点展位"></main>
+</div>
+
+<section class="flat" id="all">
+  <h2>全部站点清单</h2>
+  <p class="sub">3D 负责好看，清单负责好找。数据来自 <a href="sites.json" style="color:var(--accent2)">sites.json</a>，新站点上线只加一行。</p>
+  <div class="tools">
+    <label class="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="搜索站点名称、用途、分类…" aria-label="搜索站点">
+    </label>
+    <div class="chips" id="chips"></div>
+  </div>
+  <table>
+    <thead><tr><th>站点</th><th>分类</th><th>地址</th><th>仓库</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty">没找到这个站点，换个词试试。</div>
+</section>
+
+<footer>
+  <span>© siYuanJun · 工作台入口</span>
+  <a href="https://github.com/siYuanJun/siyuanjun.github.io">本页仓库</a>
+  <a href="https://github.com/siYuanJun">GitHub 主页</a>
+  <span>旧 profile 页已并入此处，访问自动跳转。</span>
+</footer>
+
+<script>
+const ICONS = {
+  "主力产品": '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>',
+  "工程可视化": '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  "小应用": '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'
+};
+const ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let SITES = [], cat = "全部";
+
+function renderWall(){
+  const cats = [...new Set(SITES.map(s => s.cat))];
+  document.getElementById("wall").innerHTML = cats.map(c => `
+    <section class="zone" data-cat="${esc(c)}">
+      <h2><span class="dot"></span>${esc(c)}</h2>
+      <div class="grid">${SITES.filter(s => s.cat === c).map((s,i) => `
+        <a class="card${c==="主力产品"&&i===0?" featured":""}" href="${esc(s.url)}">
+          <div class="icon">${ICONS[c] || ICONS["小应用"]}</div>
+          <h3>${esc(s.name)}</h3><div class="en">${esc(s.en)}</div>
+          <p>${esc(s.desc)}</p>
+          <div class="foot"><span class="tag">${esc(s.tag)}</span><span class="go">进入 ${ARROW}</span></div>
+        </a>`).join("")}
+      </div>
+    </section>`).join("");
+  const counts = cats.map(c => `<span><b>${SITES.filter(s=>s.cat===c).length}</b> ${esc(c)}</span>`).join("");
+  document.getElementById("stats").innerHTML = `<span><b>${SITES.length}</b> 个在线站点</span>${counts}`;
+}
+function renderRows(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const list = SITES.filter(s =>
+    (cat === "全部" || s.cat === cat) &&
+    (!q || `${s.name} ${s.en} ${s.desc} ${s.cat} ${s.tag}`.toLowerCase().includes(q)));
+  document.getElementById("rows").innerHTML = list.map(s => `<tr>
+    <td><div class="nm"><a href="${esc(s.url)}">${esc(s.name)}</a></div><div class="ds">${esc(s.desc)}</div></td>
+    <td>${esc(s.cat)}</td>
+    <td><a class="url" href="${esc(s.url)}">${esc(s.url.replace(/^https?:\/\//,""))}</a></td>
+    <td>${s.repo ? `<a class="repo" href="${esc(s.repo)}">GitHub</a>` : "—"}</td></tr>`).join("");
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+}
+function renderChips(){
+  const cats = ["全部", ...new Set(SITES.map(s => s.cat))];
+  document.getElementById("chips").innerHTML = cats.map(c =>
+    `<button class="chip${c===cat?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { cat = b.dataset.cat; renderChips(); renderRows(); });
+}
+fetch("sites.json").then(r => r.json()).then(d => {
+  SITES = d.sites; renderWall(); renderChips(); renderRows();
+}).catch(() => {
+  document.getElementById("wall").innerHTML = '<p style="text-align:center;color:var(--muted)">站点清单加载失败，请刷新。</p>';
+});
+document.getElementById("q").addEventListener("input", renderRows);
+
+/* 鼠标视差：整面展位墙轻微 3D 倾斜 */
+const stage = document.getElementById("stage"), wall = document.getElementById("wall");
+if (matchMedia("(hover:hover) and (prefers-reduced-motion: no-preference)").matches) {
+  stage.addEventListener("mousemove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    wall.style.transform = `rotateY(${x*4}deg) rotateX(${-y*3}deg)`;
+  });
+  stage.addEventListener("mouseleave", () => wall.style.transform = "");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "owner": "siYuanJun",
+  "note": "站点清单是唯一索引源：新站点上线时在这里加一条，工作台入口自动更新。profile 已并入根入口并跳转，不再单列。",
+  "sites": [
+    {"name":"AI 解决方案库","en":"AI Solutions","url":"https://siyuanlab.vercel.app","repo":"https://github.com/siYuanJun/ai-solutions","cat":"主力产品","desc":"人可以读，AI 也可以读。每天更新的解决方案，复制给你的 AI 直接照着落地。","tag":"Vercel · 每天更新"},
+    {"name":"视频提示词工坊","en":"Video Prompt Studio","url":"https://siyuanjun.github.io/video-prompt-studio/","repo":"https://github.com/siYuanJun/video-prompt-studio","cat":"主力产品","desc":"选画风、选构图、过剧本闸门，产出可直接灌给视频模型的结构化提示词。","tag":"26 画风 · 14 构图"},
+    {"name":"软件研发工厂","en":"Software Factory","url":"https://siyuanjun.github.io/software-factory/","repo":"https://github.com/siYuanJun/software-factory","cat":"工程可视化","desc":"3D 产线看软件研发全流程：8 个工位、30 台产线机器、6 台公共设施。","tag":"3D 产线"},
+    {"name":"工程作品展台","en":"Showcase","url":"https://siyuanjun.github.io/showcase/","repo":"https://github.com/siYuanJun/showcase","cat":"工程可视化","desc":"3D 展厅里的能力档案与可视化工程，工作台的子展厅。","tag":"3D 展厅"},
+    {"name":"Skill 执行流程","en":"Skill Flow Viz","url":"https://siyuanjun.github.io/skill-flow-viz/","repo":"https://github.com/siYuanJun/skill-flow-viz","cat":"工程可视化","desc":"核心 Skill 工程的执行流程总览，一眼看清每一步谁在干什么。","tag":"流程可视化"},
+    {"name":"Ontology-Brain","en":"Ontology Brain Visual","url":"https://siyuanjun.github.io/ontology-brain-visual/","repo":"https://github.com/siYuanJun/ontology-brain-visual","cat":"工程可视化","desc":"本体大脑的可视化首页，知识结构长什么样直接看。","tag":"知识可视化"},
+    {"name":"判定车间","en":"Engineering Basis","url":"https://siyuanjun.github.io/engineering-basis/","repo":"https://github.com/siYuanJun/engineering-basis","cat":"工程可视化","desc":"工程判定依据车间：结论之前先把判定标准摆上台面。","tag":"判定依据"},
+    {"name":"每天一问","en":"Daily Question","url":"https://siyuanjun.github.io/daily-question/","repo":"https://github.com/siYuanJun/daily-question","cat":"小应用","desc":"三分钟练一个别人不会问的问题。","tag":"每日练习"},
+    {"name":"柯基指南","en":"Corgi Guide","url":"https://siyuanjun.github.io/corgi-guide/","repo":"https://github.com/siYuanJun/corgi-guide","cat":"小应用","desc":"柯基饲养小指南。","tag":"生活"},
+    {"name":"树洞 · 3 分钟","en":"Hole 3 Minute","url":"https://hole3minute.vercel.app","repo":"","cat":"小应用","desc":"3 分钟情绪急救箱，说完就走。","tag":"Vercel · 情绪"}
+  ]
+}
