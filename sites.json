@@ -9,7 +9,6 @@
     {"name":"Skill 执行流程","en":"Skill Flow Viz","url":"https://siyuanjun.github.io/skill-flow-viz/","repo":"https://github.com/siYuanJun/skill-flow-viz","cat":"工程可视化","desc":"核心 Skill 工程的执行流程总览，一眼看清每一步谁在干什么。","tag":"流程可视化"},
     {"name":"Ontology-Brain","en":"Ontology Brain Visual","url":"https://siyuanjun.github.io/ontology-brain-visual/","repo":"https://github.com/siYuanJun/ontology-brain-visual","cat":"工程可视化","desc":"本体大脑的可视化首页，知识结构长什么样直接看。","tag":"知识可视化"},
     {"name":"判定车间","en":"Engineering Basis","url":"https://siyuanjun.github.io/engineering-basis/","repo":"https://github.com/siYuanJun/engineering-basis","cat":"工程可视化","desc":"工程判定依据车间：结论之前先把判定标准摆上台面。","tag":"判定依据"},
-    {"name":"每天一问","en":"Daily Question","url":"https://siyuanjun.github.io/daily-question/","repo":"https://github.com/siYuanJun/daily-question","cat":"小应用","desc":"三分钟练一个别人不会问的问题。","tag":"每日练习"},
-    {"name":"柯基指南","en":"Corgi Guide","url":"https://siyuanjun.github.io/corgi-guide/","repo":"https://github.com/siYuanJun/corgi-guide","cat":"小应用","desc":"柯基饲养小指南。","tag":"生活"}
+    {"name":"每天一问","en":"Daily Question","url":"https://siyuanjun.github.io/daily-question/","repo":"https://github.com/siYuanJun/daily-question","cat":"小应用","desc":"三分钟练一个别人不会问的问题。","tag":"每日练习"}
   ]
 }
