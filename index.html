@@ -73,31 +73,6 @@ a{color:inherit;text-decoration:none}
 .card.featured{grid-column:span 2}
 @media(max-width:640px){.card.featured{grid-column:span 1}.card p{min-height:0}}
 
-/* ---------- 平面兜底列表 ---------- */
-.flat{position:relative;z-index:4;max-width:1240px;margin:8px auto 0;padding:0 clamp(16px,4vw,56px) 56px}
-.flat h2{font-size:22px;margin-bottom:6px}
-.flat .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px}
-.search input{flex:1;background:none;border:0;color:var(--ink);font-size:15px;padding:13px 0;outline:none;font-family:inherit}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
-.chip:hover{color:var(--ink)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-th,td{text-align:left;padding:13px 16px;font-size:14.5px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--panel2)}
-tr:last-child td{border-bottom:0}
-tbody tr{transition:background .15s}
-tbody tr:hover{background:rgba(232,106,60,.06)}
-td .nm{font-weight:700}
-td .ds{color:var(--muted);font-size:13.5px}
-td a.url{color:var(--accent2);word-break:break-all}
-td a.repo{color:var(--muted);font-size:13px}
-td a.repo:hover{color:var(--ink)}
-.empty{display:none;text-align:center;color:var(--muted);padding:34px 0}
-@media(max-width:760px){th:nth-child(3),td:nth-child(3){display:none}}
-
 footer{border-top:1px solid var(--line);padding:26px clamp(16px,4vw,56px) 40px;color:var(--muted);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 footer a{color:var(--accent2)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.wall{transform:none!important}}
@@ -113,7 +88,6 @@ footer a{color:var(--accent2)}
     </a>
     <nav>
       <a href="https://siyuanlab.vercel.app" target="_blank" rel="noopener noreferrer">解决方案库</a>
-      <a href="#all">全部站点</a>
       <a href="https://github.com/siYuanJun" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
@@ -121,29 +95,12 @@ footer a{color:var(--accent2)}
   <section class="hero">
     <div class="kicker">Workbench Entrance</div>
     <h1>所有站点，<span class="hl">一个入口</span></h1>
-    <p>全栈 AI 工程师 / AI 应用架构 / FDE。做 AI 视频、Agent 工程和能直接落地的解决方案——这里索引我全部在线站点，点展位直接进。</p>
+    <p>AI 视频、Agent 工程和能直接落地的解决方案——这里索引我全部在线站点，点展位直接进。</p>
     <div class="stats" id="stats"></div>
   </section>
 
   <main class="wall" id="wall" aria-label="站点展位"></main>
 </div>
-
-<section class="flat" id="all">
-  <h2>全部站点清单</h2>
-  <p class="sub">3D 负责好看，清单负责好找。数据来自 <a href="sites.json" target="_blank" rel="noopener noreferrer" style="color:var(--accent2)">sites.json</a>，新站点上线只加一行。</p>
-  <div class="tools">
-    <label class="search">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="搜索站点名称、用途、分类…" aria-label="搜索站点">
-    </label>
-    <div class="chips" id="chips"></div>
-  </div>
-  <table>
-    <thead><tr><th>站点</th><th>分类</th><th>地址</th><th>仓库</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <div class="empty" id="empty">没找到这个站点，换个词试试。</div>
-</section>
 
 <footer>
   <span>© siYuanJun · 工作台入口</span>
@@ -160,7 +117,7 @@ const ICONS = {
 };
 const ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let SITES = [], cat = "全部";
+let SITES = [];
 
 function renderWall(){
   const cats = [...new Set(SITES.map(s => s.cat))];
@@ -179,30 +136,11 @@ function renderWall(){
   const counts = cats.map(c => `<span><b>${SITES.filter(s=>s.cat===c).length}</b> ${esc(c)}</span>`).join("");
   document.getElementById("stats").innerHTML = `<span><b>${SITES.length}</b> 个在线站点</span>${counts}`;
 }
-function renderRows(){
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const list = SITES.filter(s =>
-    (cat === "全部" || s.cat === cat) &&
-    (!q || `${s.name} ${s.en} ${s.desc} ${s.cat} ${s.tag}`.toLowerCase().includes(q)));
-  document.getElementById("rows").innerHTML = list.map(s => `<tr>
-    <td><div class="nm"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a></div><div class="ds">${esc(s.desc)}</div></td>
-    <td>${esc(s.cat)}</td>
-    <td><a class="url" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url.replace(/^https?:\/\//,""))}</a></td>
-    <td>${s.repo ? `<a class="repo" href="${esc(s.repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : "—"}</td></tr>`).join("");
-  document.getElementById("empty").style.display = list.length ? "none" : "block";
-}
-function renderChips(){
-  const cats = ["全部", ...new Set(SITES.map(s => s.cat))];
-  document.getElementById("chips").innerHTML = cats.map(c =>
-    `<button class="chip${c===cat?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { cat = b.dataset.cat; renderChips(); renderRows(); });
-}
 fetch("sites.json").then(r => r.json()).then(d => {
-  SITES = d.sites; renderWall(); renderChips(); renderRows();
+  SITES = d.sites; renderWall();
 }).catch(() => {
   document.getElementById("wall").innerHTML = '<p style="text-align:center;color:var(--muted)">站点清单加载失败，请刷新。</p>';
 });
-document.getElementById("q").addEventListener("input", renderRows);
 
 /* 鼠标视差：整面展位墙轻微 3D 倾斜 */
 const stage = document.getElementById("stage"), wall = document.getElementById("wall");
