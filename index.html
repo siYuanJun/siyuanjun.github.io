@@ -112,9 +112,9 @@ footer a{color:var(--accent2)}
       siYuanJun 工作台
     </a>
     <nav>
-      <a href="https://siyuanlab.vercel.app">解决方案库</a>
+      <a href="https://siyuanlab.vercel.app" target="_blank" rel="noopener noreferrer">解决方案库</a>
       <a href="#all">全部站点</a>
-      <a href="https://github.com/siYuanJun">GitHub</a>
+      <a href="https://github.com/siYuanJun" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </header>
 
@@ -130,7 +130,7 @@ footer a{color:var(--accent2)}
 
 <section class="flat" id="all">
   <h2>全部站点清单</h2>
-  <p class="sub">3D 负责好看，清单负责好找。数据来自 <a href="sites.json" style="color:var(--accent2)">sites.json</a>，新站点上线只加一行。</p>
+  <p class="sub">3D 负责好看，清单负责好找。数据来自 <a href="sites.json" target="_blank" rel="noopener noreferrer" style="color:var(--accent2)">sites.json</a>，新站点上线只加一行。</p>
   <div class="tools">
     <label class="search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -147,8 +147,8 @@ footer a{color:var(--accent2)}
 
 <footer>
   <span>© siYuanJun · 工作台入口</span>
-  <a href="https://github.com/siYuanJun/siyuanjun.github.io">本页仓库</a>
-  <a href="https://github.com/siYuanJun">GitHub 主页</a>
+  <a href="https://github.com/siYuanJun/siyuanjun.github.io" target="_blank" rel="noopener noreferrer">本页仓库</a>
+  <a href="https://github.com/siYuanJun" target="_blank" rel="noopener noreferrer">GitHub 主页</a>
   <span>旧 profile 页已并入此处，访问自动跳转。</span>
 </footer>
 
@@ -168,7 +168,7 @@ function renderWall(){
     <section class="zone" data-cat="${esc(c)}">
       <h2><span class="dot"></span>${esc(c)}</h2>
       <div class="grid">${SITES.filter(s => s.cat === c).map((s,i) => `
-        <a class="card${c==="主力产品"&&i===0?" featured":""}" href="${esc(s.url)}">
+        <a class="card${c==="主力产品"&&i===0?" featured":""}" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">
           <div class="icon">${ICONS[c] || ICONS["小应用"]}</div>
           <h3>${esc(s.name)}</h3><div class="en">${esc(s.en)}</div>
           <p>${esc(s.desc)}</p>
@@ -185,10 +185,10 @@ function renderRows(){
     (cat === "全部" || s.cat === cat) &&
     (!q || `${s.name} ${s.en} ${s.desc} ${s.cat} ${s.tag}`.toLowerCase().includes(q)));
   document.getElementById("rows").innerHTML = list.map(s => `<tr>
-    <td><div class="nm"><a href="${esc(s.url)}">${esc(s.name)}</a></div><div class="ds">${esc(s.desc)}</div></td>
+    <td><div class="nm"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a></div><div class="ds">${esc(s.desc)}</div></td>
     <td>${esc(s.cat)}</td>
-    <td><a class="url" href="${esc(s.url)}">${esc(s.url.replace(/^https?:\/\//,""))}</a></td>
-    <td>${s.repo ? `<a class="repo" href="${esc(s.repo)}">GitHub</a>` : "—"}</td></tr>`).join("");
+    <td><a class="url" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url.replace(/^https?:\/\//,""))}</a></td>
+    <td>${s.repo ? `<a class="repo" href="${esc(s.repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : "—"}</td></tr>`).join("");
   document.getElementById("empty").style.display = list.length ? "none" : "block";
 }
 function renderChips(){
